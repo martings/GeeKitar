@@ -13,8 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PARTS = (
     "shell_left", "shell_right", "cradle_left", "cradle_right",
-    "rear_left", "rear_right", "display_blank", "speaker_blank",
-    "seam_joiner", "landingship_tray", "powerbank_tray",
+    "rear_left", "rear_right", "display_blank", "speaker_blank", "speaker_blank_right", "midi_plate", "stop_coupon",
+    "midi_gauge", "seam_joiner", "landingship_tray", "powerbank_tray",
     "desk_side", "desk_side_right", "strap_side", "strap_side_right",
     "io_blank", "insert_coupon", "retainer_coupon",
     "grille_left", "grille_right", "centre", "speaker_seat", "speaker_bridge",

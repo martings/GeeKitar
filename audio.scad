@@ -20,6 +20,22 @@ module plate_outline(w) {
     }
 }
 
+// Independent cap with front cable notch. Two screws stay clear of the plug.
+module midi_plate() {
+    flat_plate(3) {
+        difference() {
+            translate([1.5,1.5]) offset(r=1.5) square([19.5,41]);
+            for(x=[5.25,17.25]) translate([x,37]) circle(d=fastener_clearance);
+            hull() for(y=[-1,16]) translate([11.25,y]) circle(d=7);
+        }
+        union() {
+            translate([11.25,26]) text("MIDI",size=4.5,font="Liberation Sans:style=Bold",
+                                      halign="center",valign="center");
+            for(x=[5,17.5]) trace([[x,4],[x,15]],1.3);
+        }
+        union() { for(x=[5,17.5]) translate([x,18]) circle(d=2.4); }
+    }
+}
 module centre_plate() {
     module stripe() {
         trace([[10,16],[18,16],[25,23],[31,23]],1.5);
@@ -42,10 +58,11 @@ module audio_holes() {
     for(x=[-speaker_pitch/2,speaker_pitch/2]) translate([x,0]) circle(d=2.8);
 }
 module grille(right=false) {
+    w=right ? 62 : 66;
     module face() {
         difference() {
-            plate_outline(66);
-            translate([33,22]) {
+            plate_outline(w);
+            translate([w/2,22]) {
                 audio_holes();
                 // Radiused slots, minimum web 1.2 mm.
                 for(i=[-4:4]) hull() for(s=[-1,1])
@@ -54,7 +71,7 @@ module grille(right=false) {
         }
     }
     module trim() {
-        translate([33,22]) {
+        translate([w/2,22]) {
             for(a=[0,180]) rotate(a) {
                 arc_path(14.4,12,158,1.35);
                 trace([[17,7],[21,11],[24,11]],1.4);
@@ -66,7 +83,7 @@ module grille(right=false) {
     flat_plate(3) {
         face();
         union() { if(!right) trim(); }
-        union() { if(right) mirror([1,0]) translate([-66,0]) trim(); }
+        union() { if(right) mirror([1,0]) translate([-w,0]) trim(); }
     }
 }
 
@@ -106,7 +123,7 @@ module driver() {
 }
 module speaker_module(right=false,gap=0) {
     translate([0,0,gap*2]) grille(right);
-    translate([33,22,0]) {
+    translate([right ? 31 : 33,22,0]) {
         color(rim) translate([0,0,-speaker_seat]) speaker_frame();
         translate([0,0,-speaker_gap-gap]) driver();
         color("#101619") translate([0,0,-speaker_gap+gap]) linear_extrude(speaker_gap)
@@ -130,9 +147,10 @@ module print_layout(led=false) {
     translate([5,169,0]) grille(false);
     translate([75,169,0]) centre_plate();
     translate([199,169,0]) grille(true);
+    translate([145,218,0]) rotate([0,0,90]) midi_plate();
     if(panel_layer=="all" || panel_layer=="base") color(graphite)
         for(x=[34,236]) {
             translate([x,235,0]) speaker_frame();
-            translate([x<135?88:182,235,0]) speaker_bridge();
+            translate([x<135?76:182,235,0]) speaker_bridge();
         }
 }

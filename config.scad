@@ -18,6 +18,21 @@ akai_body_height = 19;          // visual model only; verify on the real unit
 retainer_gap = 0.4;            // vertical clearance over the AKAI upper edge
 akai_usb_x = outer_width - 89; // left edge of the provisional rear-right passage
 akai_usb_width = 42;
+stop_depth = 3.5;
+stop_height = 7;
+guide_width = 5.5;
+drop_offset = 2.1;  // measured along the inclined cradle
+speaker_x = [55,outer_width-35];
+midi_x = akai_usb_x+11.5;
+midi_w = 21;
+midi_length = 32;
+midi_bolts = [midi_x-6,midi_x+6];
+function frame_anchors(right) = right ? [outer_width-6,outer_width-95] : [10,95];
+assert(akai_side_clearance > guide_width);
+assert(drop_offset > stop_height*tan(deck_angle));
+assert(stop_depth+drop_offset+akai[1] < 177);
+assert(midi_x+midi_w/2 < speaker_x[1]-23);
+assert(midi_x-midi_w/2 > outer_width-89);
 wall = 3.2;
 floor_thickness = 3.2;
 deck_thickness = 4;
@@ -38,7 +53,7 @@ cable_tray = [29,33];
 function mount_rows(right) = right ? [20,155] : [20,110];
 board_mounts = [[5,5],[125,5],[4,90],[127,90]];
 cable_mounts = [[5,5],[99,5],[5,61],[99,61]];
-cover_x = [26,84,half_width-56,half_width+56,outer_width-84,outer_width-26];
+cover_x = [26,84,half_width-56,half_width+56,outer_width-62,outer_width-8];
 side_bolts = [[35,16],[190,34]];
 strap_bolts = [[19,13],[200,48]];
 skin_bolts = [[9,6],[155,41],[215,8],[215,67]];

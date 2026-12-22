@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CERN-OHL-S-2.0
-// GeeKitar v0.4 mechanical prototype. Units: mm.
+// GeeKitar v0.5 mechanical prototype. Units: mm.
 // Set part in the Customizer or with -D 'part="shell_left"'.
 include <config.scad>;
 use <akai_mpk_mini.scad>;
@@ -61,8 +61,8 @@ module shell_half(right=false) {
             for (lx=[25,half_width-25], y=mount_rows(right))
                 cradle_post(x0+lx,y);
             // Supports for interchangeable rear deck halves.
-            translate([right ? outer_width-10 : 10,201,floor_thickness])
-                cylinder(d=12,h=rear_top-floor_thickness);
+            translate([right ? outer_width-6 : 10,201,floor_thickness])
+                cylinder(d=right ? 11 : 12,h=rear_top-floor_thickness);
             // A high bridge frees the full PCB footprint below the rear deck.
             translate([(right ? outer_width-95 : 95)-6,cradle_depth,59])
                 cube([12,rear_depth,rear_top-59]);
@@ -72,8 +72,8 @@ module shell_half(right=false) {
             translate([x0+lx,y,deck_height(y)])
                 rotate([deck_angle,0,0])
                     translate([0,0,-insert_depth/2]) screw_hole(insert_bore,insert_depth+0.2);
-        for (lx=[10,95])
-            translate([right ? outer_width-lx : lx,201,rear_top-insert_depth/2])
+        for (anchor=frame_anchors(right))
+            translate([anchor,201,rear_top-insert_depth/2])
                 screw_hole(insert_bore,insert_depth+0.2);
         // Underside joiner bars cross the central seam.
         for (y=[18,outer_depth-18])
@@ -111,8 +111,12 @@ module cradle_half(right=false) {
             translate([x0,0,0]) cube([12,180,deck_thickness]);
             translate([x0+half_width-12,0,0]) cube([12,180,deck_thickness]);
             // Low perimeter lips sit outside the nominal AKAI footprint.
-            translate([right ? outer_width-wall : 0,0,deck_thickness]) cube([wall,180,6]);
-            translate([x0,0,deck_thickness]) cube([half_width,2,3]);
+            translate([right ? outer_width-guide_width : 0,0,deck_thickness]) cube([guide_width,180,6]);
+            // The two stops bear on the fixed front rail, below the moving keys.
+            translate([right ? outer_width-82 : 22,0,deck_thickness])
+                rotate([90,0,90]) linear_extrude(60)
+                    polygon([[0,0],[stop_depth,0],[stop_depth,stop_height-1],
+                             [stop_depth-1,stop_height],[1,stop_height],[0,stop_height-1]]);
             translate([x0,177,deck_thickness]) cube([half_width,3,6]);
         }
         for (lx=[25,half_width-25], y=mount_rows(right))
@@ -130,22 +134,27 @@ module cradle_half(right=false) {
     }
 }
 
+cover_points = concat([for(x=cover_x,y=[187,217]) [x,y]],
+                      [for(x=midi_bolts) [x,217]]);
 module rear_panel_half(right=false) {
     x0 = right ? half_width : 0;
     intersection() {
         difference() {
             union() {
                 translate([0,180,0]) cube([outer_width,rear_depth,deck_thickness]);
-                for(x=cover_x, y=[187,217])
-                    translate([x,y,-4]) cylinder(d=7.4,h=4.2);
+                for(pos=cover_points)
+                    translate([pos.x,pos.y,-4]) cylinder(d=7.4,h=4.2);
             }
             // Clear openings for the removable centre plate and speaker modules.
             translate([half_width-50,186,-1]) cube([100,32,deck_thickness+2]);
-            for (x=[32,outer_width-78]) translate([x,186,-1]) cube([46,32,deck_thickness+2]);
-            for (x=cover_x,y=[187,217])
-                translate([x,y,0]) screw_hole(insert_bore,10);
-            for (lx=[10,95])
-                translate([right ? outer_width-lx : lx,201,deck_thickness/2])
+            for (x=speaker_x) translate([x-23,186,-1]) cube([46,32,deck_thickness+2]);
+            // Open toward the keyboard so a plug can be inserted before closing.
+            translate([midi_x-midi_w/2,cradle_depth-1,-1])
+                cube([midi_w,midi_length+1,deck_thickness+2]);
+            for (pos=cover_points)
+                translate([pos.x,pos.y,0]) screw_hole(insert_bore,10);
+            for (anchor=frame_anchors(right))
+                translate([anchor,201,deck_thickness/2])
                     screw_hole(fastener_clearance,deck_thickness+2);
         }
         translate([x0,180,-5]) cube([half_width,rear_depth,deck_thickness+6]);
@@ -160,10 +169,11 @@ module display_blank() {
     }
 }
 
-module speaker_blank() {
+module speaker_blank(right=false) {
+    w=right ? 62 : 66;
     difference() {
-        cube([66,44,3]);
-        for (x=[4,62], y=[7,37])
+        cube([w,44,3]);
+        for (x=[4,w-4], y=[7,37])
             translate([x,y,1.5]) screw_hole(fastener_clearance,5);
         // Blind grille pattern; the provisional covers remain solid.
         for (x=[13:5:53])
@@ -187,7 +197,7 @@ module side_module(strap=false, right=false) {
             translate([0,cradle_depth,0]) cube([6,rear_depth,rear_top]);
             // Retainers catch only the narrow top edge of the AKAI enclosure.
             // Their exact height and contact must be checked with the real unit.
-            for (y=[30,145]) {
+            if(strap) for (y=[30,145]) {
                 hull() {
                     for (yy=[y,y+23.9])
                         translate([right ? 0 : 3,yy,deck_height(yy)])
@@ -281,7 +291,22 @@ module powerbank_tray() {
 
 include <megas.scad>
 
-module assembly(strap=false, spread=0, inside=false, service=false) {
+module on_cradle(shift=0,lift=0) {
+    translate([0,0,shell_front_height+lift]) rotate([deck_angle,0,0])
+        translate([akai_side_clearance,stop_depth+shift,deck_thickness]) children();
+}
+
+// Compact right-angle USB-B housing, a sizing reference only. Cable turns down.
+module midi_reference() {
+    on_cradle() translate([midi_x-akai_side_clearance,akai[1],10]) {
+        color("#B8CCDC") translate([-5.5,0,-5]) cube([11,4,10]);
+        color("#0B121A") translate([-7,4,-6]) cube([14,18,12]);
+        color(cyan) translate([-5,10,6]) cube([10,2,0.5]);
+        color("#242E39") translate([0,17,-34]) cylinder(d=5,h=28);
+    }
+}
+
+module assembly(strap=false, spread=0, inside=false, service=false, drop=false, midi=false) {
     for(right=[false,true]) {
         sign_x=right ? 1 : -1;
         color(graphite) translate([sign_x*16*spread,0,0]) shell_half(right);
@@ -294,11 +319,14 @@ module assembly(strap=false, spread=0, inside=false, service=false) {
             color("#435362") translate([sign_x*18*spread,0,shell_front_height+93*spread])
                 rotate([deck_angle,0,0]) cradle_half(right);
             color(rim) translate([sign_x*12*spread,0,rear_top+135*spread]) rear_panel_half(right);
-            translate([right ? outer_width-88 : 22,180,rear_top+deck_thickness+185*spread+(service ? 55 : 0)])
+            translate([right ? speaker_x[1]-31 : 22,180,rear_top+deck_thickness+185*spread+(service ? 55 : 0)])
                 if (show_speakers) speaker_module(right);
-                else color(graphite) speaker_blank();
+                else color(graphite) speaker_blank(right);
         }
     }
+    if(!inside) translate([midi_x-11.25,180,rear_top+deck_thickness+185*spread+(service ? 55 : (midi ? 38 : 0))])
+        midi_plate();
+    if(midi) midi_reference();
     if(!inside) translate([half_width-60,180,rear_top+deck_thickness+185*spread+(service ? 55 : 0)])
         if(brand_cover) centre_plate();
         else color(graphite) display_blank();
@@ -311,12 +339,28 @@ module assembly(strap=false, spread=0, inside=false, service=false) {
     for (y=[18,outer_depth-18]) color(rim)
         translate([half_width,y,-2-85*spread]) seam_joiner(y!=18);
     if (show_akai && !inside)
-        translate([0,0,shell_front_height+167*spread]) rotate([deck_angle,0,0])
-            translate([(outer_width-akai[0])/2,3.5,deck_thickness])
+        on_cradle(drop ? drop_offset : 0,167*spread+(drop ? 54 : 0))
                 akai_mpk_mini(akai);
 }
 
 if (part=="assembly") assembly();
+else if (part=="drop") assembly(drop=true);
+else if (part=="midi") assembly(midi=true);
+else if (part=="midi_plate") midi_plate();
+else if (part=="midi_gauge") {
+    // Align right edge with the right edge of the keyboard itself.
+    w = akai_side_clearance+akai[0]-midi_x + midi_w/2+4;
+    difference() {
+        cube([w,midi_length+5,2]);
+        translate([4,-1,-1]) cube([midi_w,midi_length+1,4]);
+        translate([30,-1,-1]) cube([w-35,midi_length-3,4]);
+    }
+}
+else if (part=="speaker_blank_right") speaker_blank(true);
+else if (part=="stop_coupon") intersection() {
+    cradle_half(false);
+    translate([35,-1,-1]) cube([34,24,14]);
+}
 else if (part=="flat" || part=="flat_led") print_layout(part=="flat_led");
 else if (part=="centre") centre_plate();
 else if (part=="grille_left" || part=="grille_right") grille(part=="grille_right");

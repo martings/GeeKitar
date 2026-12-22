@@ -115,7 +115,8 @@ def main():
         parts(name,(variant+"_side","L",38,23),(variant+"_side_right","R",146,23))
     parts("08-Difusores",("diffuser","",46,48),("diffuser","flip",46,146))
     parts("00-Pruebas",("insert_coupon","",45,90),("retainer_coupon","L",108,90),
-          ("speaker_seat","",185,90),("speaker_bridge","",185,132))
+          ("stop_coupon","",108,155),("speaker_seat","",185,90),("speaker_bridge","",185,132),
+          ("midi_gauge","",64,190),("midi_plate","",182,165))
 
 if __name__=="__main__":
     main()

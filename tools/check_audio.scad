@@ -8,7 +8,7 @@ panel_layer="all";
 $fn=36;
 translate([-10,-10,-10]) cube(1);
 module speaker_allowance() {
-    for(x=[55,outer_width-55]) translate([x,202,rear_top+deck_thickness]) {
+    for(x=speaker_x) translate([x,202,rear_top+deck_thickness]) {
         // Window clearance for the footprint and the two M2.5 nuts.
         translate([0,0,-speaker_seat]) speaker_frame();
         translate([0,0,-speaker_seat-2]) speaker_bridge();
@@ -25,7 +25,7 @@ intersection() {
             translate([0,0,rear_top-0.001]) rear_panel_half(r);
         }
         translate([stack_x,stack_y,stack_z]) cube([landingship[0],landingship[1],stack_height]);
-        // Example 14 x 12 mm cable corridor at the lower left of the USB window.
-        translate([239,174,54]) cube([14,43,12]);
+        // Provisional 14 x 12 mm elbow routed down through the bulkhead.
+        midi_reference();
     }
 }

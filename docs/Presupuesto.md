@@ -1,4 +1,4 @@
-# GeeKitar Megas 0.4  ·  Catálogo y presupuesto
+# GeeKitar Megas 0.5  ·  Catálogo y presupuesto
 
 **Argentina · 19 de diciembre de 2026 · pesos argentinos**  
 Referencias de Mercado Libre Argentina consultadas en resultados indexados, algunos de meses anteriores. Cada artículo enlaza a su publicación. Verificá precio, variante, entrega e impuestos de importación en el carrito. Los subtotales no incluyen envíos, mano de obra, herramientas, energía, reimpresiones ni los pendientes de abajo.
@@ -21,7 +21,7 @@ Los cinco escenarios incluyen dos kilos de negro, un kilo de celeste, uno de roj
 
 ## Conexiones
 
-1. **Datos**. [AKAI MPK mini](https://support.akaipro.com/en/support/solutions/articles/69000876799-akai-pro-mpk-mini-series-how-to-play-pads-and-keys-at-the-same-time-in-any-daw) → USB-B a USB-A → puerto host de la GeekBox → sintetizador por software. Guiar por debajo de la rejilla derecha. Dejar libre la ventana posterior izquierda de 125 × 34 mm.
+1. **Datos**. [AKAI MPK mini](https://support.akaipro.com/en/support/solutions/articles/69000876799-akai-pro-mpk-mini-series-how-to-play-pads-and-keys-at-the-same-time-in-any-daw) → USB-B a USB-A → puerto host de la GeekBox → sintetizador por software. Guiar por el acceso MIDI junto a la rejilla derecha. Dejar libre la ventana posterior izquierda de 125 × 34 mm.
 2. **Audio**. Probar primero la salida analógica disponible o el adaptador USB con el sistema de la placa. De allí, conectar a monitores activos o a la entrada estéreo del [PAM8403](https://www.diodes.com/datasheet/download/PAM8403.pdf). En el segundo caso, usar un par independiente por canal, L+ y L−, R+ y R−. Mantener separados los retornos de los parlantes. Limitar la salida según la potencia admisible de cada parlante.
 3. **Servicio**. Reservar la bandeja derecha para el amplificador aislado y la auxiliar trasera para la alimentación. Evitar compartir la alimentación del amplificador con la placa durante las pruebas. Separar cables de señal y potencia, dejar bucles y conectores desmontables. Confirmar temperatura y ausencia de roces.
 4. **Referencia del plano**. [PUI AS02808MR-R](https://puiaudio.com/file/specs-AS02808MR-R.pdf), Ø28 × 5,6 mm, 8 Ω y 1 W. Sin precio local confirmado. El aro mide 7 mm de alto con juntas de 0,8 y 0,6 mm. Comprobar el encaje en una muestra y el paso del USB antes de imprimir la serie.
@@ -34,19 +34,19 @@ Volumen cerrado de las mallas [3MF](../Placas-U1), multiplicado por una densidad
 
 | Bandeja | Contenido | g teóricos |
 |---|---|---:|
-| 00 | Pruebas, aparte | 15,83 |
-| 01 | Macizas con marca | 94,12 |
-| 01 | Caladas con marca, en lugar de macizas | 89,11 |
-| 02 + 03 | Chasis | 546,06 |
-| 04 + 05 | Cunas y marcos | 200,65 |
+| 00 | Pruebas, aparte | 26,68 |
+| 01 | Macizas con marca | 96,63 |
+| 01 | Caladas con marca, en lugar de macizas | 91,62 |
+| 02 + 03 | Chasis | 542,76 |
+| 04 + 05 | Cunas y marcos | 204,76 |
 | 06 | Bandejas y refuerzos | 145,94 |
-| 07 | Mesa | 127,21 |
+| 07 | Mesa | 113,69 |
 | 07 | Correa, en lugar de mesa | 88,53 |
 | 08 | Difusores para caladas | 9,04 |
 
-- **Mesa maciza** · 1.113,98 g o 364,68 m. Negro 1.111,91 g, cian 1,124 g y rojo 0,949 g. El PETG incorporado costaría $22.270,86 a los precios de abajo. Comprar las cuatro bobinas cuesta $81.638,00.
-- **Mesa calada con difusores** · 1.118,01 g o 366 m. Negro 1.108,15 g, cian 0,475 g, rojo 0,346 g y natural 9,04 g. Los LED y su fuente van aparte.
-- **Reserva para la mesa maciza** · Con pruebas y un 10 % adicional, prever 1,24 kg en total antes de revisar la purga multicolor. Usar remanentes para los acentos o pintar las hendiduras de los STL si no hay colores disponibles.
+- **Mesa maciza** · 1.103,78 g o 361,34 m. Negro 1.101,65 g, cian 1,170 g y rojo 0,956 g. El PETG incorporado costaría $22.067,14 a los precios de abajo. Comprar las cuatro bobinas cuesta $81.638,00.
+- **Mesa calada con difusores** · 1.107,81 g o 362,66 m. Negro 1.097,90 g, cian 0,521 g, rojo 0,353 g y natural 9,04 g. Los LED y su fuente van aparte.
+- **Reserva para la mesa maciza** · Con pruebas y un 10 % adicional, prever 1,25 kg en total antes de revisar la purga multicolor. Usar remanentes para los acentos o pintar las hendiduras de los STL si no hay colores disponibles.
 
 ## Catálogo de compra
 
@@ -55,9 +55,9 @@ Volumen cerrado de las mallas [3MF](../Placas-U1), multiplicado por una densidad
 | Publicación | Packs o unidades | Precio ARS | Parcial ARS | Uso |
 |---|---:|---:|---:|---|
 | [PETG negro GST3D · 1 kg](https://www.mercadolibre.com.ar/filamento-petg-high-speed-gst3d-cosmos-1kg-175mm/up/MLAU3966663328) | 2 | 19.990,00 | 39.980,00 | Sustituye al grafito. Segunda bobina por margen y pruebas. |
-| [Kit Boltwall M3 y M4 · 650 piezas](https://www.mercadolibre.com.ar/tornillos-electronica-650-piezas-m3--m4-tuercas-arandelas/up/MLAU173899702) | 1 | 37.999,05 | 37.999,05 | Confirmar 32 M3 comunes, 16 tuercas M3 y 4 juegos M4. Revisar largos y arandelas. |
+| [Kit Boltwall M3 y M4 · 650 piezas](https://www.mercadolibre.com.ar/tornillos-electronica-650-piezas-m3--m4-tuercas-arandelas/up/MLAU173899702) | 1 | 37.999,05 | 37.999,05 | Confirmar 34 M3 comunes, 16 tuercas M3 y 4 juegos M4. Revisar largos y arandelas. |
 | [M3 × 8 avellanados · 25 u.](https://www.mercadolibre.com.ar/tornillos-allen-cabeza-fresada-m3-x-8-mm-pack-x-25-unidades/up/MLAU178080491) | 1 | 16.054,05 | 16.054,05 | 8 para las cunas. Probar largo y avellanado en muestra. |
-| [Insertos de latón M3 · 10 u.](https://www.mercadolibre.com.ar/inserto-de-bronce-m3-x-10-unidades-para-impresiones-3d/p/MLA2059256314) | 3 | 6.050,00 | 18.150,00 | 24 en uso. Ø5 × 5 mm en piloto de 4,2 mm provisional. Ensayar antes. |
+| [Insertos de latón M3 · 10 u.](https://www.mercadolibre.com.ar/inserto-de-bronce-m3-x-10-unidades-para-impresiones-3d/p/MLA2059256314) | 3 | 6.050,00 | 18.150,00 | 26 en uso. Ø5 × 5 mm en piloto de 4,2 mm provisional. Ensayar antes. |
 | [Precintos de 100 × 2,5 mm · 100 u.](https://www.mercadolibre.com.ar/precintos-plasticos-siway-100mm-x-25mm-poliamida-negro-x100/p/MLA54205492) | 1 | 1.999,00 | 1.999,00 | Para las bandejas. Dejar holgura en las tapas. |
 | [Topes de silicona Ø10 mm · 50 u.](https://www.mercadolibre.com.ar/topes-autoadhesivos-silicona-redonda-transparente-x50-10mm/p/MLA46824403) | 1 | 7.077,50 | 7.077,50 | Usar al menos 4. Verificar que sobresalgan más que las fijaciones inferiores. |
 
@@ -72,7 +72,7 @@ Volumen cerrado de las mallas [3MF](../Placas-U1), multiplicado por una densidad
 
 | Publicación | Packs o unidades | Precio ARS | Parcial ARS | Uso |
 |---|---:|---:|---:|---|
-| [USB 2.0 A–B acodado · 50 cm](https://www.mercadolibre.com.ar/cable-de-impresora-usb-20-tipo-a-macho-a-cable-de-escaner-b/up/MLAU5426684757?picker=true) | 1 | 16.575,27 | 16.575,27 | Datos MIDI. Verificar orientación del codo y recorrido bajo el parlante derecho. |
+| [USB 2.0 A–B acodado · 50 cm](https://www.mercadolibre.com.ar/cable-de-impresora-usb-20-tipo-a-macho-a-cable-de-escaner-b/up/MLAU5426684757?picker=true) | 1 | 16.575,27 | 16.575,27 | Datos MIDI. Verificar orientación del codo y paso por la tapa MIDI de 21 × 32 mm. |
 | [Adaptador de audio USB Ditron · 3,5 mm](https://www.mercadolibre.com.ar/placa-de-sonido-externa-usb-ditron-71-para-pc-y-notebook/p/MLA29399488) | 1 | 4.196,15 | 4.196,15 | Solo si falta salida estéreo funcional. Probar reconocimiento y latencia en GeekBox. |
 
 ### Monitores externos
